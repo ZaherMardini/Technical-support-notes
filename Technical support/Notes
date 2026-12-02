@@ -3,7 +3,7 @@ Word correspondences must contain at least one bookmark to be saved
 #### End Note 1 ####
 
 #### Note 2 ####
--- To open pluggable DB
+-- To open pluggable DB (performed on the root DB not the pluggable)
 ALTER PLUGGABLE DATABASE ALL OPEN;
 ALTER PLUGGABLE DATABASE ALL SAVE STATE;
 #### End Note 2 ####
@@ -20,7 +20,14 @@ for connection with any client: use existing -> create
 #### End Note 3 ####
 
 #### Note 4 ####
-Altering queries can only be performed on the root DB not the pluggable
+To see the current schema owner for the session
+
+SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')
+FROM DUAL;
+
+To set it (acts like "use <dbname>")
+
+ALTER SESSION SET CURRENT_SCHEMA = ZAHER;
 #### End Note 4 ####
 
 #### Note 5 ####
@@ -106,3 +113,78 @@ Get-CimInstance Win32_Service |
     Where-Object { $_.Name -like "Oracle*" } |
     Select-Object Name, State, PathName
 #### End Note 9 ####
+
+#### Note 10 ####
+To check collation on sql server
+use master;
+SELECT SERVERPROPERTY('Collation') AS ServerCollation;
+#### End Note 10 ####
+
+#### Note 11 ####
+Instructions for ChatGpt Project Technical support 
+I work on a windows server environment on virtual machine (vmware) configured as an active directory and the domain name is Server.vm, 
+whenever i ask you about how to debug a case or a problem do the following:
+
+1- Help me think my way through the debugging process if the solution or the fix is ambiguous.
+2- If the solution requires a scripting commands, explain every detail of the command and why it is the best for the case.
+3- Always explain the why before the how and use helping methods to explain like metaphors or plain english or any other ways you see fit.
+
+#### End Note 11 ####
+
+#### Note 12 ####
+To Setup a testing https connection:
+
+1- Create a self signed licence.
+2- Add a firewall rule to allow the certificate connection.
+3- Open local computer certificate manager and make it trusted.
+4- Add it to iis bindings (Default websites).
+
+
+All commands used:
+-------------------
+
+# 1. Define the website hostname
+$dnsName = "webapp.Server.vm"
+
+# 2. Create the self-signed certificate
+$cert = New-SelfSignedCertificate `
+    -DnsName $dnsName `
+    -CertStoreLocation "Cert:\LocalMachine\My" `
+    -FriendlyName "WebApp HTTPS Test Certificate" `
+    -NotAfter (Get-Date).AddYears(2) `
+    -KeyAlgorithm RSA `
+    -KeyLength 2048 `
+    -HashAlgorithm SHA256
+
+# 3. Inspect the certificate
+Get-ChildItem Cert:\LocalMachine\My |
+    Where-Object FriendlyName -eq "WebApp HTTPS Test Certificate"
+
+# 4. Open the local computer certificate manager
+certlm.msc
+
+# 5. Create a folder for the exported certificate
+New-Item -ItemType Directory -Path C:\Certificates -Force
+
+# 6. Export the public certificate
+Export-Certificate `
+    -Cert $cert `
+    -FilePath "C:\Certificates\WebApp.cer"
+
+# 7. Create a firewall rule for HTTPS
+New-NetFirewallRule `
+    -DisplayName "Allow HTTPS" `
+    -Direction Inbound `
+    -Protocol TCP `
+    -LocalPort 443 `
+    -Action Allow
+
+# 8. Test DNS resolution
+nslookup webapp.Server.vm
+
+# 9. Test TCP connectivity
+Test-NetConnection webapp.Server.vm -Port 443
+
+Reference(zahergames email): https://chatgpt.com/g/g-p-6b028f71f4f08191980a37543d004935-technical-support/c/6b0e8527-51e0-83eb-9b50-6a475ce73a9d
+-------------------
+#### End Note 12 ####
