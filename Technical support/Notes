@@ -86,15 +86,14 @@ On mobile app:
 #### End Note 7 ####
 
 #### Note 8 ####
+++++++++ Powershell commands for server administration +++++++
 --> To recycle all application pools: 
 
 & "$env:windir\system32\inetsrv\appcmd.exe" list apppool /state:Started /xml | & "$env:windir\system32\inetsrv\appcmd.exe" recycle apppool /in
 
 --> After adding the bin path to Paht variable:
  & appcmd list apppool /state:Started /xml | & appcmd recycle apppool /in
-#### End Note 8 ####
 
-#### Note 9 ####
 -->To list Oracle services:
 
 Get-Service -Name "Oracle*" |
@@ -107,11 +106,23 @@ Get-Service -Name "Oracle*" |
         Start-Service
 
 
--->To find the directory of a Service
+--> To find the directory of a Service
 
 Get-CimInstance Win32_Service |
     Where-Object { $_.Name -like "Oracle*" } |
     Select-Object Name, State, PathName
+
+
+--> To set all application pools stard mode to "Always running"
+
+    Import-Module WebAdministration
+    Get-ChildItem IIS:\AppPools | Set-ItemProperty -Name startMode -Value "AlwaysRunning"
+
+#### End Note 8 ####
+
+#### Note 9 ####
+Tarasol: Notes related to printing are only the Resend notes
+not the regular correspondences notes
 #### End Note 9 ####
 
 #### Note 10 ####
@@ -188,3 +199,39 @@ Test-NetConnection webapp.Server.vm -Port 443
 Reference(zahergames email): https://chatgpt.com/g/g-p-6b028f71f4f08191980a37543d004935-technical-support/c/6b0e8527-51e0-83eb-9b50-6a475ce73a9d
 -------------------
 #### End Note 12 ####
+
+#### Note 13 ####
+++++++ ArcMate Capture Notes (so far): ++++++
+
+1- It's a step before adding archives to arcMate, specifically for scanning thousands of images.
+2- It has stages and options for every image to scan
+3- It has templates that contains forms (batches)
+4- It uses OCR and zones selections to scan multiple sections of an image
+5- There is a server component and client components
+6- The client only reaches IAM directly for authentication to receive JWT
+7- Other operations requires the client to ask the API to do them, in other words, API is responsible for all operations other than authentication
+8- To store scanned documents and system logs, a separate shared folder is needed, it's best practice to place it on a separate server due to its big size
+9- On v4 the shared folder can only be accessed by the API with an authorized user as a security measurement
+
+++++++ Installation and configuration (Order matters) (All application pools are set to "no managed code") ++++++
+
+1- Wibukey (doungle driver), from its server manager -> control panel -> check all subsystems (machine and user specific) then add the dongle server ip and make sure it finds the dongle server by right click -> find dongle server
+2- From server manager -> Roles -> Webserver IIS -> Application development -> .Net extensive 4.8
+3- Enable clients from iam (Capture 4 & capture services)
+4- Runtime v10 with hosting bundle and microsoft edge web viewer 2 runtime
+5- Server api 
+6- Server component
+7- Web interface(install) -> config.json (replace localhost with server ip)
+8- Client components
+9- Create new folder for data and make it shared only for the admin
+10- In server configuration wizard: 
+    10.1- IAM url (replace localhost with ip)
+    10.2- Check start and end ports and match them with IAM client (Capture 4) then in IAM client set replace localhost with ip (ONLY FOR WEBINTERFACE URL)
+    10.3- Set login to "Embeded browser"
+    10.4- Sync users before creating the DB
+    10.5- Create a new cabinet (equivalent to repo in arcmate)
+11- On client configuration wizard:
+    11.1- Scanner driver version x86
+12- Set auto indexing and auto document separation to work as a server
+13- System logs are located in the shared folder
+#### End Note 13 ####
