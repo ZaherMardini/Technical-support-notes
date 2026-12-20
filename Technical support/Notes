@@ -118,6 +118,10 @@ Get-CimInstance Win32_Service |
     Import-Module WebAdministration
     Get-ChildItem IIS:\AppPools | Set-ItemProperty -Name startMode -Value "AlwaysRunning"
 
+--> To start all application pools
+    Import-Module IISAdministration
+    Get-IISAppPool | Where-Object { $_.State -ne 'Started' } | ForEach-Object { $_.Start() }
+
 #### End Note 8 ####
 
 #### Note 9 ####
@@ -235,3 +239,13 @@ Reference(zahergames email): https://chatgpt.com/g/g-p-6b028f71f4f08191980a37543
 12- Set auto indexing and auto document separation to work as a server
 13- System logs are located in the shared folder
 #### End Note 13 ####
+
+#### Note 14 ####
+For debugging application pools failures
+Event viewer -> windows logs -> system
+#### End Note 14 ####
+
+#### Note 15 ####
+To quickly grab ID of correspondences: (Trigger the request by pressing on the desired box)
+Devtools -> network -> (Among requests check for "correspondenceListLoad")
+#### End Note 15 ####

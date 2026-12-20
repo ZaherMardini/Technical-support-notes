@@ -34,3 +34,9 @@ HKCU (HKEY_CURRENT_USER): User settings.
 gpupdate /force
 gpupdate: update group policy
 /force apply settings regardless if it was applied before
+##### End Case 1 #####
+
+##### Case 2: workflow password has wrong DB password in appsettings.config #####
+1- Tarasol will show DB error
+2- DB user on plsql will be locked
+##### End Case 2 #####
