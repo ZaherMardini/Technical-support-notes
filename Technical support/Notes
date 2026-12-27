@@ -20,12 +20,12 @@ for connection with any client: use existing -> create
 #### End Note 3 ####
 
 #### Note 4 ####
-To see the current schema owner for the session
+---> To see the current schema owner for the session
 
 SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')
 FROM DUAL;
 
-To set it (acts like "use <dbname>")
+---> To set it (acts like "use <dbname>")
 
 ALTER SESSION SET CURRENT_SCHEMA = ZAHER;
 #### End Note 4 ####
@@ -246,6 +246,9 @@ Event viewer -> windows logs -> system
 #### End Note 14 ####
 
 #### Note 15 ####
-To quickly grab ID of correspondences: (Trigger the request by pressing on the desired box)
-Devtools -> network -> (Among requests check for "correspondenceListLoad")
+---> To quickly grab ID of correspondences: (Trigger the request by pressing on the desired box)
+     Devtools -> network -> (Among requests check for "correspondenceListLoad")
+     
+---> To quickly grab ID of workflow: (Trigger the request by pressing on the workflows tab)
+     Devtools -> network -> (Among requests check for "GetWorkflowConfigList")
 #### End Note 15 ####
