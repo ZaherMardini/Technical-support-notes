@@ -91,7 +91,7 @@ On mobile app:
 
 & "$env:windir\system32\inetsrv\appcmd.exe" list apppool /state:Started /xml | & "$env:windir\system32\inetsrv\appcmd.exe" recycle apppool /in
 
---> After adding the bin path to Paht variable:
+--> After adding the bin path to Path variable:
  & appcmd list apppool /state:Started /xml | & appcmd recycle apppool /in
 
 -->To list Oracle services:
@@ -252,3 +252,9 @@ Event viewer -> windows logs -> system
 ---> To quickly grab ID of workflow: (Trigger the request by pressing on the workflows tab)
      Devtools -> network -> (Among requests check for "GetWorkflowConfigList")
 #### End Note 15 ####
+
+#### Note 16 ####
+On the mobile app, boxes preferences are bound to one device (one favorite set per device)
+that's why when you change the preferences on one user the change will appear when you login 
+with a different user on the same device
+#### End Note 16 ####
