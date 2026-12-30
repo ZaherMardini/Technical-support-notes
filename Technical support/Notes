@@ -62,6 +62,7 @@ To use the mobile app,
 3- From original settings folder copy Resources and themes into the folder mobile files
 4- In appsettings.json edit the ip for Tarasol api, and set verison to 0
 5- In tarasol.config add the url for IAM
+6- To change the order of the buttons, put the file "Dependencies mapping.json" into setting folder
 #### End Note 5 ####
 
 #### Note 6 ####
